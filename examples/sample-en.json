@@ -1,0 +1,18 @@
+{
+  "nav": {
+    "overviewTab": "Overview",
+    "billingTab": "Billing",
+    "settingsTab": "Settings"
+  },
+  "actions": {
+    "saveButton": "Save changes",
+    "shareButton": "Share",
+    "exportButton": "Export PDF",
+    "deleteButton": "Delete item",
+    "checkoutCta": "Continue to checkout"
+  },
+  "form": {
+    "emailLabel": "Work email address",
+    "heroHeading": "Ship localized interfaces without broken buttons"
+  }
+}
