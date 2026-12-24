@@ -40,6 +40,23 @@ Short English labels (`"Edit"`, `"Share"`, `"Billing"`) expand far more sharply 
 
 ---
 
+### Zero-Dependency i18n Overflow Risk CLI (Node.js 18+)
+
+Scan any `i18next` JSON or Flutter `.arb` file (or a single string) for German/French/Polish/Arabic overflow risks right in your terminal or CI pipeline:
+
+```bash
+# Run on the included sample file
+node scripts/check-i18n-expansion.mjs examples/sample-en.json
+
+# Fail CI if any string exceeds overflow threshold for target locales
+node scripts/check-i18n-expansion.mjs path/to/en.json --locales de,fr,pl,ar --fail-on-overflow
+
+# Quick single-label check
+node scripts/check-i18n-expansion.mjs --text "Save changes" --component button
+```
+
+---
+
 ## 2. Arabic & Hebrew RTL Mirroring Quick Rules
 
 | UI Element | Mirror in RTL? | Guideline |
