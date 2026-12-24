@@ -1,0 +1,13 @@
+locale,language,direction,short_1_to_10_chars,medium_11_to_20_chars,long_over_20_chars,base_ratio,short_boost,notes
+de,Deutsch (German),LTR,+60%,+48%,+35%,1.35,0.25,Long compound nouns; highest overflow risk on short buttons and tabs
+pl,Polski (Polish),LTR,+48%,+38%,+28%,1.28,0.2,Inflected endings and diacritics expand labels and table headers
+fr,Français (French),LTR,+45%,+35%,+25%,1.25,0.2,Verbose prepositions and spaces before punctuation (: ? !)
+es,Español (Spanish),LTR,+43%,+34%,+25%,1.25,0.18,"Consistent horizontal growth across CTAs, helper copy, and modals"
+pt-BR,Português (Brazil),LTR,+38%,+30%,+22%,1.22,0.16,Moderate expansion; watch short pill badges and mobile nav items
+nl,Nederlands (Dutch),LTR,+32%,+25%,+18%,1.18,0.14,Compound words can prevent soft line wraps in narrow columns
+ar,العربية (Arabic),RTL,+33%,+25%,+18%,1.18,0.15,Full RTL mirroring required; slightly taller line-height recommended
+he,עברית (Hebrew),RTL,+15%,+10%,+5%,1.05,0.1,"Compact width, but full RTL layout mirroring and bidi handling required"
+ja,日本語 (Japanese),LTR,-7%,-11%,-15%,0.85,0.08,Fewer characters but wider glyphs; line-height 1.5–1.7× recommended
+ko,한국어 (Korean),LTR,-12%,-15%,-18%,0.82,0.06,Compact width; avoid mid-word syllable breaks where possible
+zh-CN,简体中文 (Simplified Chinese),LTR,-38%,-40%,-42%,0.58,0.04,Shortest character count; never size shared containers from Chinese alone
+zh-TW,繁體中文 (Traditional Chinese),LTR,-36%,-38%,-40%,0.6,0.04,Compact character count; higher stroke density benefits from >=12 px body size
