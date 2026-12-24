@@ -1,103 +1,124 @@
+> **Languages:** **English** · [Deutsch](./README.de.md) · [Français](./README.fr.md) · [Nederlands](./README.nl.md) · [Español (ES)](./README.es-ES.md) · [Español (LATAM)](./README.es-419.md) · [Português (BR)](./README.pt-BR.md) · [Polski](./README.pl.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
+
 # Figma Multi-Locale UI Text Expansion, RTL & Engineering i18n Checklist
 
-A practical localization and copy-handoff reference for product designers, UX writers, and frontend/mobile engineers shipping multi-language UIs from **Figma**.
+Keep Figma layouts and production i18n code in lockstep without $200/month cloud localization SaaS. Clone localized frames with Auto-Fit overflow prevention, mirror Arabic/Hebrew RTL, and sync i18next, iOS, Android, or Flutter straight to Git PRs.
 
-- **Interactive Tool (free, no signup, 12 languages):** [UI Text Expansion & RTL Risk Checker](https://www.hldlens.com/tools/ui-text-expansion-checker)
+- **Interactive Tool (free, no signup, 12 languages):** [UI Text Expansion Checker](https://www.hldlens.com/tools/ui-text-expansion-checker)
 - **Machine-Readable Datasets:** [`data/ui-text-expansion-rates.csv`](./data/ui-text-expansion-rates.csv) · [`data/ui-text-expansion-rates.json`](./data/ui-text-expansion-rates.json)
-- **Step-by-Step Guide:** [Figma Multi-Locale Localization, Auto-Fit, RTL & GitHub/GitLab PR Sync](https://www.hldlens.com/guides/figma-localization-git-pr)
+- **Step-by-Step Guide:** [Localization & Git PR](https://www.hldlens.com/guides/figma-localization-git-pr)
 
 ---
 
-## 1. UI Text Expansion Multipliers vs English Source
+## 1. UI Text Expansion Multipliers vs English Source (12 Languages)
 
-Short English labels (`"Edit"`, `"Share"`, `"Billing"`) expand far more sharply than long paragraphs. Budget Auto Layout containers for the **Short UI (1–10 chars)** column on buttons, badges, and navigation tabs.
+Short English labels (`"Edit"`, `"Share"`, `"Billing"`) expand far more sharply than long paragraphs. Budget Auto Layout containers for the **Short UI (1–10 chars)** column on buttons, badges, and tabs.
 
-| Locale | Language | Direction | Short UI (1–10 chars) | Medium UI (11–20 chars) | Longer Copy (>20 chars) | Layout Notes |
-| --- | --- | :---: | :---: | :---: | :---: | --- |
-| `de` | **Deutsch (German)** | LTR | **+60%** | +48% | +35% | Long compound nouns; highest overflow risk on short buttons and tabs |
-| `pl` | **Polski (Polish)** | LTR | **+48%** | +38% | +28% | Inflected endings and diacritics expand labels and table headers |
-| `fr` | **Français (French)** | LTR | **+45%** | +35% | +25% | Verbose prepositions and spaces before punctuation (: ? !) |
-| `es` | **Español (Spanish)** | LTR | **+43%** | +34% | +25% | Consistent horizontal growth across CTAs, helper copy, and modals |
-| `pt-BR` | **Português (Brazil)** | LTR | **+38%** | +30% | +22% | Moderate expansion; watch short pill badges and mobile nav items |
-| `nl` | **Nederlands (Dutch)** | LTR | **+32%** | +25% | +18% | Compound words can prevent soft line wraps in narrow columns |
-| `ar` | **العربية (Arabic)** | RTL | **+33%** | +25% | +18% | Full RTL mirroring required; slightly taller line-height recommended |
-| `he` | **עברית (Hebrew)** | RTL | **+15%** | +10% | +5% | Compact width, but full RTL layout mirroring and bidi handling required |
-| `ja` | **日本語 (Japanese)** | LTR | **-7%** | -11% | -15% | Fewer characters but wider glyphs; line-height 1.5–1.7× recommended |
-| `ko` | **한국어 (Korean)** | LTR | **-12%** | -15% | -18% | Compact width; avoid mid-word syllable breaks where possible |
-| `zh-CN` | **简体中文 (Simplified Chinese)** | LTR | **-38%** | -40% | -42% | Shortest character count; never size shared containers from Chinese alone |
-| `zh-TW` | **繁體中文 (Traditional Chinese)** | LTR | **-36%** | -38% | -40% | Compact character count; higher stroke density benefits from >=12 px body size |
+| Locale | Language | Direction | Short UI (1–10 chars) | Medium UI (11–20 chars) | Longer Copy (>20 chars) |
+| --- | --- | --- | --- | --- | --- |
+| `de` | **Deutsch (German)** | LTR | **+60%** | +48% | +35% |
+| `pl` | **Polski (Polish)** | LTR | **+48%** | +38% | +28% |
+| `fr` | **Français (French)** | LTR | **+45%** | +35% | +25% |
+| `es` | **Español (Spanish)** | LTR | **+43%** | +34% | +25% |
+| `pt-BR` | **Português (Brazil)** | LTR | **+38%** | +30% | +22% |
+| `nl` | **Nederlands (Dutch)** | LTR | **+32%** | +25% | +18% |
+| `ar` | **العربية (Arabic)** | RTL | **+33%** | +25% | +18% |
+| `he` | **עברית (Hebrew)** | RTL | **+15%** | +10% | +5% |
+| `ja` | **日本語 (Japanese)** | LTR | **-7%** | -11% | -15% |
+| `ko` | **한국어 (Korean)** | LTR | **-12%** | -15% | -18% |
+| `zh-CN` | **简体中文 (Simplified Chinese)** | LTR | **-38%** | -40% | -42% |
+| `zh-TW` | **繁體中文 (Traditional Chinese)** | LTR | **-36%** | -38% | -40% |
 
 ### Component Overflow Risk Thresholds
 
-| UI Component | Watch Threshold | Overflow Risk Threshold | Design Recommendation |
-| --- | :---: | :---: | --- |
-| **Tabs / Segmented Controls** | `+12%` (1.12×) | `+26%` (1.26×) | Use `Hug contents` or scrollable tab bars; avoid fixed equal-width tabs |
-| **Buttons / CTAs** | `+15%` (1.15×) | `+32%` (1.32×) | Allow horizontal growth with min-width + wrapping or Auto-Fit floor |
-| **Form Labels & Helper Text** | `+22%` (1.22×) | `+40%` (1.40×) | Stack labels above inputs instead of fixed-width side-by-side columns |
-| **Headings & Hero Titles** | `+25%` (1.25×) | `+45%` (1.45×) | Allow 2–3 lines with generous vertical Auto Layout gap |
-
-> Tip: Paste any English button, tab, or heading label into the free [UI Text Expansion & RTL Risk Checker](https://www.hldlens.com/tools/ui-text-expansion-checker) to preview German/French/Arabic expansion before locking Auto Layout widths.
+| UI Component | Watch | Overflow Risk |
+| --- | --- | --- |
+| **Tabs / Segmented Controls** | `+12%` (1.12×) | `+26%` (1.26×) |
+| **Buttons / CTAs** | `+15%` (1.15×) | `+32%` (1.32×) |
+| **Form Labels & Helper Text** | `+22%` (1.22×) | `+40%` (1.40×) |
+| **Headings & Hero Titles** | `+25%` (1.25×) | `+45%` (1.45×) |
 
 ---
 
-## 2. Figma Auto Layout & Pre-Translation QA Checklist
+## 2. Arabic & Hebrew RTL Mirroring Quick Rules
 
-- [ ] **No fixed-height text boxes** on wrapping copy—use Auto Height + Auto Layout `Fill container` horizontally so translated lines push sibling elements cleanly instead of overlapping.
-- [ ] **Never concatenate separate text layers into one sentence** (e.g., `"Delete "` + `"3"` + `" items"`). Word order changes across Japanese, German, and Arabic—always keep one text node with placeholders like `"Delete {count} items"`.
-- [ ] **Run pseudo-localization before sending strings to translators** (accented characters + ~35% bracketed padding like `[Šàvé çhàñgés ———]`) to expose truncation, hardcoded strings, and clipping early.
-- [ ] **Protect placeholders & ICU syntax** (`{{name}}`, `%1$s`, `%@`, `{count, plural, one {# item} other {# items}}`) so translators or AI rewrites never translate variable tokens.
-- [ ] **Check EAA / WCAG 125%–200% text zoom** and missing Alt Text on key conversion and onboarding flows.
-
----
-
-## 3. Arabic & Hebrew RTL Mirroring Rules (What Flips vs What Stays)
-
-| Element Type | Mirror in RTL? | Notes |
-| --- | :---: | --- |
-| **Horizontal Auto Layout order** (nav bars, form rows, cards) | **Yes** | Primary actions, avatars, and leading icons move to the right edge |
-| **Text alignment** (left-aligned body/labels) | **Yes** | Flip to right-aligned; keep intentionally centered headings centered |
-| **Directional icons** (back/forward arrows, chevrons, undo/redo, progress bars) | **Yes** | Forward means pointing **left** in RTL |
-| **Media playback controls** (play, pause, fast-forward, rewind, video scrubber) | **No** | Media timelines follow universal left-to-right convention |
-| **Brand logos, clocks, checkmarks, phone numbers, URLs, code** | **No** | Keep LTR direction (`dir="ltr"` / Unicode bidi isolation for phone numbers and emails) |
+| UI Element | Mirror in RTL? | Guideline |
+| --- | --- | --- |
+| Horizontal Auto Layout rows (nav, forms, cards) | **Yes** | Primary actions, avatars, and leading icons move to the right edge |
+| Left-aligned body copy & labels | **Yes** | Align right; keep intentionally centered headings centered |
+| Directional icons (back/forward arrows, chevrons, progress) | **Yes** | Forward points left in RTL |
+| Media playback icons (play, pause, scrubbers) | **No** | Media timelines stay left-to-right globally |
+| Brand logos, clocks, checkmarks, phone numbers, URLs, code | **No** | Preserve LTR direction and bidi isolation |
 
 ---
 
-## 4. Engineering i18n Format Quick Reference
+## 3. Engineering i18n Format Reference
 
-| Target Platform | Standard File Format | Placeholder Example | Pluralization Standard |
+| Platform | Standard Format | Placeholders | Plurals |
 | --- | --- | --- | --- |
-| **Web (React / Vue / Next.js)** | `i18next JSON` (`locales/de/common.json`) | `{{count}}`, `{{userName}}` | i18next `_one` / `_other` or ICU MessageFormat |
-| **Android** | `res/values-de/strings.xml` | `%1$s`, `%2$d` | `<plurals>` (`zero`, `one`, `two`, `few`, `many`, `other`) |
-| **iOS / macOS (Xcode 15+)** | `Localizable.xcstrings` (String Catalog) & `.strings` | `%@`, `%lld` | String Catalog plural variations |
-| **Flutter / Dart** | `app_de.arb` (Application Resource Bundle) | `{count}` | ICU MessageFormat inside ARB |
-| **TMS / Translation Agencies** | `XLIFF 1.2` & `XLIFF 2.0` (`.xlf`) | `<ph>` / `<x/>` tags | Preserved source/target units with notes |
+| **Web (React / Vue / Next.js)** | `i18next JSON` | `{{count}}`, `{{name}}` | `_one`/`_other` or ICU |
+| **Android** | `strings.xml` | `%1$s`, `%2$d` | `<plurals>` |
+| **iOS / macOS** | `.xcstrings` / `.strings` | `%@`, `%lld` | String Catalog plurals |
+| **Flutter / Dart** | `.arb` | `{count}` | ICU MessageFormat |
+| **TMS / Translators** | `XLIFF 1.2 / 2.0` | `<ph>` / `<x/>` | Source/target units |
 
 ---
 
-## 5. Figma Copy Review, Data Sync & Engineering i18n Comparison
+## 4. Multi-Locale Localization & Git PR Workflow in Figma
 
-| Workflow | Manual / Native Figma | CopyParcel (HLDLens) | CopyDoc Text Kit |
-| --- | --- | --- | --- |
-| Stakeholder copy review without Figma seats | Requires Figma access or screenshots | **Standalone offline interactive visual review HTML** + multi-reviewer JSON merge (≤2 frames free forever) | Spreadsheet / doc exports |
-| Bidirectional data sync | Manual | CSV, XLSX, ZIP images, Google Sheets, Notion, Airtable & JSON APIs | CSV / XLSX / JSON / DOCX |
-| Multi-locale layout & String Variables | Manual | XLSX/XLIFF cloning, Auto-Fit overflow prevention, two-way Variables, Virtual Locale Switcher & Arabic/Hebrew RTL | XLIFF / CSV workflows |
-| Engineering i18n & Git PRs | Manual | i18next, Android XML, iOS `.strings`/`.xcstrings`, Flutter `.arb` + direct GitHub/GitLab PR sync | JSON / CSV / XLIFF |
-| Offline OCR & accessibility checks | No | Offline 8-language OCR + EAA 125%–200% zoom & Alt Text checks | Spell check & doc exports |
-| Activation & UI languages | Figma login | **Direct license-key paste (no browser Figma OAuth)** · 12 UI languages | English UI |
-| Pro annual price (per seat) | Included | **$142.80/yr ($11.90/mo, taxes included, 13 months in year 1)** | $299/yr public rate |
+1. **Stress-test layout limits before translating** — Run CopyParcel’s free 1-frame pseudo-localization, Longest Text check, and EAA 125%–200% zoom & Alt Text compliance checks right inside Figma to catch tight buttons early.
+2. **Clone multi-locale frames & sync Figma String Variables** — Import XLSX or XLIFF 1.2/2.0 to clone localized frames with Auto-Fit font presets, flip Arabic/Hebrew screens with RTL mirroring, preview with Virtual Locale Switcher, or update Figma String Variables two ways.
+3. **Run QA: 10-check Audit, 12-language Spell Check & Terminology** — Check text overflow, placeholders, unbound hardcoded strings, and brand terminology consistency — or use bring-your-own-key (BYOK) AI rewrite with Brand Voice guardrails.
+4. **Push clean i18n files straight to GitHub or GitLab PRs** — Export or pull i18next JSON, Android XML, iOS .strings/.xcstrings, and Flutter .arb, and open bidirectional GitHub/GitLab pull/merge requests directly from your machine.
 
-*Pricing reflects publicly listed standard rates at the time of writing and may change. Native Figma Variables work well for small single-file projects within Figma's plan mode limits.*
+> Local-first & zero Figma OAuth: scanning, diffs, offline OCR, and exports run locally inside Figma Desktop. Your copy, spreadsheets, and optional BYOK AI keys are never uploaded to HLDLens servers.
 
 ---
 
-## 6. Related Free Resources
+## 5. Feature & Pricing Comparison
 
-- [Free UI Text Expansion & RTL Risk Checker](https://www.hldlens.com/tools/ui-text-expansion-checker)
-- [Offline Interactive Visual Copy Review HTML for Figma](https://www.hldlens.com/guides/figma-offline-review-html)
-- [Sync Google Sheets, Notion, Airtable & CSV into Figma](https://www.hldlens.com/guides/figma-sheets-notion-sync)
-- [CopyParcel vs CopyDoc Text Kit](https://www.hldlens.com/compare/copydoc)
-- [CopyParcel Product Overview](https://www.hldlens.com/copyparcel) · [Sister Export Plugin: FrameParcel](https://www.hldlens.com/frameparcel)
+Compare what one CopyParcel seat covers vs paying $29/month ($299/year) or stacking separate sync, review, and localization subscriptions.
+
+| Capability | CopyParcel (HLDLens) | CopyDoc Text Kit |
+| --- | --- | --- |
+| Pro monthly price (per seat) | $14.90 / mo (applicable taxes included) | $29 / mo (listed public rate) |
+| Pro annual price (per seat) | $142.80 / yr ($11.90/mo, taxes included + 1 bonus month = 13 mo first year) | $299 / yr (listed public rate) |
+| Free forever tools & trial | Unlimited Find & Replace, Copy Workspace, 16 //fake.* generators, 10 read-only audits, 1-frame pseudo-l10n, 2-frame review HTML + 6 full Pro trial runs | Limited Pro trials |
+| Bidirectional data sync | CSV, XLSX, local ZIP images, Google Sheets, Notion, Airtable & JSON REST APIs (text, Markdown, image/SVG fills, variants & visibility) | CSV / XLSX / JSON / DOCX text export & re-import |
+| Offline interactive visual review HTML | Standalone offline HTML where clients/PMs edit copy directly on screens with zero Figma seat + multi-reviewer JSON merge & Copy Changelog | Spreadsheet & document review workflows |
+| Localization, Auto-Fit & String Variables | XLSX/XLIFF cloning, Longest Text, Auto-Fit overflow prevention, two-way String Variables, Virtual Locale Switcher, ASO screenshots & Arabic/Hebrew RTL | XLIFF / CSV localization workflows |
+| Engineering i18n & Git PRs | i18next, Android XML, iOS .strings/.xcstrings, Flutter .arb + direct GitHub/GitLab PR/MR sync | JSON / CSV / XLIFF exports |
+| Offline OCR, EAA compliance & production | Offline 8-language OCR, EAA 125%–200% zoom & Alt Text checks, 12-language spell check, BYOK AI rewrite, CMYK print PDF, tables & 9 vector charts | Spell check & document exports |
+| Activation & interface languages | No Figma OAuth (paste key directly) · 12 official UI languages | English UI |
+
+*Competitor pricing reflects publicly listed standard rates at the time of writing and may change. Feature availability in CopyParcel depends on your plan, editor host, and input.*
+
+---
+
+## 6. FAQ
+
+### Which engineering localization file formats are supported?
+
+CopyParcel supports bidirectional import/export for i18next JSON, Android XML, iOS .strings and .xcstrings, Flutter .arb, plus XLIFF 1.2/2.0, CSV, XLSX, JSON, Markdown, and DOCX.
+
+### Can I produce localized App Store / ASO screenshots cleanly?
+
+Yes. Use CopyParcel’s Virtual Locale Switcher and multi-locale cloning with Auto-Fit to generate localized ASO frames — then pair with FrameParcel to batch-export compressed PNG/WebP/AVIF sets organized by locale folder.
+
+### Does CopyParcel store my GitHub/GitLab token or AI API key?
+
+No. Tokens and optional BYOK AI keys stay local and communicate directly from your device with GitHub, GitLab, or your chosen AI provider.
+
+---
+
+## 7. Related Free Resources
+
+- [UI Text Expansion Checker](https://www.hldlens.com/tools/ui-text-expansion-checker)
+- [Offline Review HTML](https://www.hldlens.com/guides/figma-offline-review-html)
+- [Sheets & Notion Sync](https://www.hldlens.com/guides/figma-sheets-notion-sync)
+- [vs CopyDoc](https://www.hldlens.com/compare/copydoc)
+- [CopyParcel (English)](https://www.hldlens.com/copyparcel) · [FrameParcel (English)](https://www.hldlens.com/frameparcel)
 
 ## License
 
-The reference tables and datasets in this repository are dedicated to the public domain under [CC0 1.0 Universal](./LICENSE). Feel free to reuse them in design systems, localization scripts, or team playbooks.
+The reference tables and datasets in this repository are dedicated to the public domain under [CC0 1.0 Universal](./LICENSE).
