@@ -1,0 +1,155 @@
+{
+  "interactive_checker": "https://www.hldlens.com/tools/ui-text-expansion-checker",
+  "risk_thresholds": {
+    "button": {
+      "watch_ratio": 1.15,
+      "overflow_ratio": 1.32
+    },
+    "tab": {
+      "watch_ratio": 1.12,
+      "overflow_ratio": 1.26
+    },
+    "heading": {
+      "watch_ratio": 1.25,
+      "overflow_ratio": 1.45
+    },
+    "label": {
+      "watch_ratio": 1.22,
+      "overflow_ratio": 1.4
+    }
+  },
+  "locales": [
+    {
+      "locale": "de",
+      "language": "Deutsch (German)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "+60%",
+      "medium_11_to_20_chars": "+48%",
+      "long_over_20_chars": "+35%",
+      "base_ratio": 1.35,
+      "short_boost": 0.25,
+      "notes": "Long compound nouns; highest overflow risk on short buttons and tabs"
+    },
+    {
+      "locale": "pl",
+      "language": "Polski (Polish)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "+48%",
+      "medium_11_to_20_chars": "+38%",
+      "long_over_20_chars": "+28%",
+      "base_ratio": 1.28,
+      "short_boost": 0.2,
+      "notes": "Inflected endings and diacritics expand labels and table headers"
+    },
+    {
+      "locale": "fr",
+      "language": "Français (French)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "+45%",
+      "medium_11_to_20_chars": "+35%",
+      "long_over_20_chars": "+25%",
+      "base_ratio": 1.25,
+      "short_boost": 0.2,
+      "notes": "Verbose prepositions and spaces before punctuation (: ? !)"
+    },
+    {
+      "locale": "es",
+      "language": "Español (Spanish)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "+43%",
+      "medium_11_to_20_chars": "+34%",
+      "long_over_20_chars": "+25%",
+      "base_ratio": 1.25,
+      "short_boost": 0.18,
+      "notes": "Consistent horizontal growth across CTAs, helper copy, and modals"
+    },
+    {
+      "locale": "pt-BR",
+      "language": "Português (Brazil)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "+38%",
+      "medium_11_to_20_chars": "+30%",
+      "long_over_20_chars": "+22%",
+      "base_ratio": 1.22,
+      "short_boost": 0.16,
+      "notes": "Moderate expansion; watch short pill badges and mobile nav items"
+    },
+    {
+      "locale": "nl",
+      "language": "Nederlands (Dutch)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "+32%",
+      "medium_11_to_20_chars": "+25%",
+      "long_over_20_chars": "+18%",
+      "base_ratio": 1.18,
+      "short_boost": 0.14,
+      "notes": "Compound words can prevent soft line wraps in narrow columns"
+    },
+    {
+      "locale": "ar",
+      "language": "العربية (Arabic)",
+      "direction": "RTL",
+      "short_1_to_10_chars": "+33%",
+      "medium_11_to_20_chars": "+25%",
+      "long_over_20_chars": "+18%",
+      "base_ratio": 1.18,
+      "short_boost": 0.15,
+      "notes": "Full RTL mirroring required; slightly taller line-height recommended"
+    },
+    {
+      "locale": "he",
+      "language": "עברית (Hebrew)",
+      "direction": "RTL",
+      "short_1_to_10_chars": "+15%",
+      "medium_11_to_20_chars": "+10%",
+      "long_over_20_chars": "+5%",
+      "base_ratio": 1.05,
+      "short_boost": 0.1,
+      "notes": "Compact width, but full RTL layout mirroring and bidi handling required"
+    },
+    {
+      "locale": "ja",
+      "language": "日本語 (Japanese)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "-7%",
+      "medium_11_to_20_chars": "-11%",
+      "long_over_20_chars": "-15%",
+      "base_ratio": 0.85,
+      "short_boost": 0.08,
+      "notes": "Fewer characters but wider glyphs; line-height 1.5–1.7× recommended"
+    },
+    {
+      "locale": "ko",
+      "language": "한국어 (Korean)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "-12%",
+      "medium_11_to_20_chars": "-15%",
+      "long_over_20_chars": "-18%",
+      "base_ratio": 0.82,
+      "short_boost": 0.06,
+      "notes": "Compact width; avoid mid-word syllable breaks where possible"
+    },
+    {
+      "locale": "zh-CN",
+      "language": "简体中文 (Simplified Chinese)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "-38%",
+      "medium_11_to_20_chars": "-40%",
+      "long_over_20_chars": "-42%",
+      "base_ratio": 0.58,
+      "short_boost": 0.04,
+      "notes": "Shortest character count; never size shared containers from Chinese alone"
+    },
+    {
+      "locale": "zh-TW",
+      "language": "繁體中文 (Traditional Chinese)",
+      "direction": "LTR",
+      "short_1_to_10_chars": "-36%",
+      "medium_11_to_20_chars": "-38%",
+      "long_over_20_chars": "-40%",
+      "base_ratio": 0.6,
+      "short_boost": 0.04,
+      "notes": "Compact character count; higher stroke density benefits from >=12 px body size"
+    }
+  ]
+}
